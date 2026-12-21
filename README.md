@@ -3,19 +3,20 @@
 A React and TypeScript single-page application that allows users to browse restaurants, explore dishes, manage a shopping cart, and complete food orders.
 
 ## Technologies
-- React (TypeScript)
+- React (Create React App) with TypeScript
 - React Router
-- React Hook Form
-- json-server
-- Fetch API
-- Jest
-- React Testing Library
+- Fetch API or Axios
+- React Hook Form (or controlled forms)
+- json-server (mock REST API)
+- Jest and React Testing Library
+- Git and GitHub
+- AI coding assistant (e.g., GitHub Copilot, ChatGPT, or Claude)
 
 ## Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/Food-Delivery-System.git
+   git clone https://github.com/Aminm246/Food-Delivery-System
    ```
 
 2. Navigate to the project:
@@ -34,9 +35,11 @@ A React and TypeScript single-page application that allows users to browse resta
    ```
 
 ## Team Members
-- Member 1
-- Member 2
-- Member 3
+- Kamyavalli Mopidevi
+- Freyja Basken
+- Anishka Basheerbad
+- James Faul
+- Amin Mohamed
 
 ## Project Status
 Under development.
