@@ -1,25 +1,22 @@
-import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import RestaurantMenu from './components/RestaurantMenu/RestaurantMenu';
+import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Test
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    /*<div className="App">
+      <RestaurantMenu />
+      
+    </div>*/
+    <BrowserRouter>
+        <nav>
+            <Link to="/restaurant-menu">Restaurant Menu</Link> |
+        </nav>
+        <Routes>
+            <Route path="/restaurant-menu" element = {<RestaurantMenu />}></Route>
+
+        </Routes>
+    </BrowserRouter>
   );
 }
 
