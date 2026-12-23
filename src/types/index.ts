@@ -27,3 +27,11 @@ export interface User {
   username: string;
   name: string;
 }
+
+export interface CartItem {
+  id: number;
+  dishId: number;
+  name: string;
+  price: number;
+  quantity: number;
+}
