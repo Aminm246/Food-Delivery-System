@@ -6,10 +6,13 @@ import Checkout from "./components/Checkout/Checkout";
 import Home from "./components/Home/Home";
 import NotFound from "./components/NotFound/NotFound";
 import Placeholder from "./components/Placeholder/Placeholder";
+import { CartProvider } from "./context/CartContext";
+
 import "./App.css";
 
 function App() {
   return (
+    <CartProvider>
     <BrowserRouter>
       <div className="App">
         <nav>
@@ -28,6 +31,7 @@ function App() {
         </Routes>
       </div>
     </BrowserRouter>
+    </CartProvider>
   );
 }
 
