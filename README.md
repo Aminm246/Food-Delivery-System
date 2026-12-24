@@ -36,10 +36,15 @@ A React and TypeScript single-page application that allows users to browse resta
 
 ## Team Members
 - Kamyavalli Mopidevi
+  - Menu
 - Freyja Basken
+  - Dishes
 - Anishka Basheerbad
+  - Cart
 - James Faul
+  - Restaurants
 - Amin Mohamed
+  - Login
 
 ## Project Status
 Under development.
