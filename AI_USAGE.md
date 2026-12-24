@@ -14,3 +14,8 @@
   - Fixed the test setup so Jest 27 works with React Router 7: a `moduleNameMapper` entry in `package.json` and `TextEncoder` in `src/setupTests.ts`.
 - **Checked:** Type check, both tests and the production build pass. The mock API returned restaurants, vegetarian dishes and users on port 3001. The React app loads on port 3000, with webpack warnings about output paths. The tests failed at first until the test setup was fixed.
 - **Review:** Freyja's review is pending.
+
+## Amin - Login
+
+- Used Claude to generate the Login component, its state and its `/login` route, and to convert it to TypeScript.
+- Reviewed and tested: ran the app and tried the login page.
