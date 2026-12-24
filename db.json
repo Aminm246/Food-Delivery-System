@@ -27,7 +27,8 @@
       "description": "Classic pizza with pepperoni and mozzarella.",
       "price": 14.99,
       "category": "Pizza",
-      "available": true
+      "available": true,
+      "veg": false
     },
     {
       "id": 2,
@@ -36,7 +37,8 @@
       "description": "Fresh mozzarella, tomatoes, and basil.",
       "price": 12.99,
       "category": "Pizza",
-      "available": true
+      "available": true,
+      "veg": true
     },
     {
       "id": 3,
@@ -45,7 +47,22 @@
       "description": "Beef patty with cheddar cheese and lettuce.",
       "price": 11.99,
       "category": "Burgers",
-      "available": true
+      "available": true,
+      "veg": false
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "testuser1",
+      "password": "test-only-1",
+      "name": "Test User One"
+    },
+    {
+      "id": 2,
+      "username": "testuser2",
+      "password": "test-only-2",
+      "name": "Test User Two"
     }
   ]
 }
