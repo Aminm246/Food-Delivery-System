@@ -51,10 +51,14 @@
 /* Grid layout */
 .dish-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(min(260px, 100%), 1fr)
-    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .dish-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Individual dish card */
@@ -101,4 +105,65 @@
     font-size: 22px;
     font-weight: bold;
     margin-top: 15px;
+}
+
+
+/* Filter container */
+.restaurant-menu .menu-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    background-color: #fff8f1;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+/* Individual filter */
+.restaurant-menu .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Filter labels */
+.restaurant-menu .filter-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #57534e;
+}
+
+/* Dropdown styling */
+.restaurant-menu .filter-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    background-color: white;
+    color: #292524;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Dropdown hover */
+.restaurant-menu .filter-group select:hover {
+    border-color: #ea580c;
+}
+
+/* Dropdown when selected */
+.restaurant-menu .filter-group select:focus {
+    outline: none;
+    border-color: #ea580c;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .restaurant-menu .menu-filters {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
 }
