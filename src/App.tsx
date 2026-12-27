@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import Home from "./components/Home/Home";
 import NotFound from "./components/NotFound/NotFound";
 import Placeholder from "./components/Placeholder/Placeholder";
+import RestaurantMenu from "./components/RestaurantMenu/RestaurantMenu";
 import "./App.css";
 
 function App() {
@@ -10,13 +11,16 @@ function App() {
     <BrowserRouter>
       <div className="App">
         <nav>
-          <Link to="/">Home</Link> | <Link to="/restaurants">Restaurants</Link> |{" "}
-          <Link to="/cart">Cart</Link> | <Link to="/login">Login</Link>
+          <Link to="/">Home</Link> |{" "}
+          <Link to="/restaurants">Restaurants</Link> |{" "}
+          <Link to="/cart">Cart</Link> |{" "}
+          <Link to="/login">Login</Link>
         </nav>
+
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/restaurants" element={<Placeholder title="Restaurants" />} />
-          <Route path="/restaurants/:id" element={<Placeholder title="Restaurant Menu" />} />
+          <Route path="/restaurants/:id" element={<RestaurantMenu />} />
           <Route path="/dishes/:id" element={<Placeholder title="Dish Details" />} />
           <Route path="/login" element={<Placeholder title="Login" />} />
           <Route path="/cart" element={<Placeholder title="Cart" />} />

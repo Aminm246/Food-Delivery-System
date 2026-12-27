@@ -19,6 +19,7 @@ export interface Dish {
   category: string;
   available: boolean;
   veg: boolean;
+  image?: string;
 }
 
 // The password in db.json is left out on purpose, so it is never kept in app state.
