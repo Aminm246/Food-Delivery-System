@@ -28,7 +28,8 @@
       "price": 5.99,
       "category": "Appetizers",
       "available": true,
-      "veg": true
+      "veg": true,
+      "image":"/images/Garlic-Bread-from-Sliced-Bread.jpg"
     },
     {
       "id": 2,
@@ -38,7 +39,8 @@
       "price": 12.99,
       "category": "Pizza",
       "available": true,
-      "veg": true
+      "veg": true, 
+      "image": "/images/margherita-pizza.jpeg"
     },
     {
       "id": 3,

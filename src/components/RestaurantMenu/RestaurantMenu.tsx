@@ -138,23 +138,28 @@ function RestaurantMenu() {
             {filteredDishes.map((dish) => (
                 <div className="dish-card" key={dish.id}>
 
+                    {dish.image && (
+                        <img
+                            src={dish.image}
+                            alt={dish.name}
+                            className="dish-image"
+                        />
+                    )}
+                    
                     <h3>{dish.name}</h3>
-
                     <p className="dish-description">
                         {dish.description}
                     </p>
-
                     <span className="dish-category">
                         {dish.category}
                     </span>
-
                     <p className="dish-price">
                         ${dish.price.toFixed(2)}
                     </p>
-
                 </div>
             ))}
         </div>
+    
     </div>
 );
 }
