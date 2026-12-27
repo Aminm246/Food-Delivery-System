@@ -1,0 +1,104 @@
+/* Main page container */
+.restaurant-menu {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+    color: #292524;
+}
+
+/* Restaurant information */
+.restaurant-header {
+    background-color: #fff1e2;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.restaurant-header h1 {
+    color: #c2410c;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.restaurant-header p {
+    color: #57534e;
+    font-size: 17px;
+}
+
+/* Cuisine, rating and delivery time */
+.restaurant-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.restaurant-info span {
+    background-color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* Menu heading */
+.menu-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* Grid layout */
+.dish-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(260px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+/* Individual dish card */
+.dish-card {
+    background-color: white;
+    border: 1px solid #e7e5e4;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+}
+
+/* Hover effect */
+.dish-card:hover {
+    transform: translateY(-4px);
+}
+
+.dish-card h3 {
+    color: #292524;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+/* Description */
+.dish-description {
+    color: #78716c;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Category label */
+.dish-category {
+    display: inline-block;
+    background-color: #f5f5f4;
+    color: #57534e;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+/* Dish price */
+.dish-price {
+    color: #ea580c;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+}

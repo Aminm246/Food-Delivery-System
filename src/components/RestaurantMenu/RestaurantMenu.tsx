@@ -1,12 +1,21 @@
 import { useState, useEffect } from 'react';
 import { getDishesByRestaurantId } from '../../services/DishService';
 import { useParams } from 'react-router-dom';
-import { Dish } from '../../types';
+
+import { Dish, Restaurant } from '../../types';
+import { getRestaurantById } from '../../services/RestaurantService';
+
+import './RestaurantMenu.css';
 
 function RestaurantMenu() {
 
     const [dishes, setDishes] = useState<Dish[]>([]);
     const { id: restaurantId } = useParams();
+    const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
+
+
+    //new state variable inside the restaurant menu
+    //const [dishes, setDishes] = useState<Dish[]>([]);
 
     // Retrieve dishes from the API
     const loadDishes = async () => {
@@ -22,25 +31,64 @@ function RestaurantMenu() {
         }
     };
 
+
+    const loadRestaurant = async () => {
+        try {
+            if (!restaurantId) return;
+
+            const data = await getRestaurantById(restaurantId);
+            setRestaurant(data);
+
+        } catch (error) {
+            console.log(`Error fetching restaurant: ${error}`);
+        }
+    };
+
     // Retrieve dishes whenever the restaurant ID changes
     useEffect(() => {
         loadDishes();
+        loadRestaurant();
     }, [restaurantId]);
 
     return (
-        <div>
-            <h1>Restaurant Menu</h1>
+    <div className="restaurant-menu">
 
+        <div className="restaurant-header">
+            <h1>{restaurant?.name}</h1>
+            <p>{restaurant?.description}</p>
+
+            <div className="restaurant-info">
+                <span>{restaurant?.cuisine}</span>
+                <span>⭐ {restaurant?.rating}</span>
+                <span>Delivery: {restaurant?.deliveryTime}</span>
+            </div>
+        </div>
+
+        <h2 className="menu-title">Restaurant Menu</h2>
+
+        <div className="dish-grid">
             {dishes.map((dish) => (
-                <div key={dish.id}>
-                    <h2>{dish.name}</h2>
-                    <p>{dish.description}</p>
-                    <p>Price: ${dish.price}</p>
-                    <p>Category: {dish.category}</p>
+                <div className="dish-card" key={dish.id}>
+
+                    <h3>{dish.name}</h3>
+
+                    <p className="dish-description">
+                        {dish.description}
+                    </p>
+
+                    <span className="dish-category">
+                        {dish.category}
+                    </span>
+
+                    <p className="dish-price">
+                        ${dish.price.toFixed(2)}
+                    </p>
+
                 </div>
             ))}
         </div>
-    );
+    </div>
+);
 }
 
 export default RestaurantMenu;

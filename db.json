@@ -1,34 +1,34 @@
 {
   "restaurants": [
-    {
-      "id": 1,
-      "name": "Pizza Palace",
-      "description": "Freshly baked pizzas and Italian favorites.",
-      "cuisine": "Italian",
-      "rating": 4.5,
-      "deliveryTime": "25-35 min",
-      "image": "pizza.jpg"
-    },
-    {
-      "id": 2,
-      "name": "Burger House",
-      "description": "Gourmet burgers made fresh.",
-      "cuisine": "American",
-      "rating": 4.3,
-      "deliveryTime": "20-30 min",
-      "image": "burger.jpg"
-    }
+  {
+    "id": 1,
+    "name": "Pizza Palace",
+    "description": "Freshly baked pizzas and Italian favorites.",
+    "cuisine": "Italian",
+    "rating": 4.5,
+    "deliveryTime": "25-35 min",
+    "image": "pizza.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Burger House",
+    "description": "Gourmet burgers made fresh.",
+    "cuisine": "American",
+    "rating": 4.3,
+    "deliveryTime": "20-30 min",
+    "image": "burger.jpg"
+  }
   ],
   "dishes": [
     {
       "id": 1,
       "restaurantId": 1,
-      "name": "Pepperoni Pizza",
-      "description": "Classic pizza with pepperoni and mozzarella.",
-      "price": 14.99,
-      "category": "Pizza",
+      "name": "Garlic Bread",
+      "description": "Toasted bread with garlic butter and herbs.",
+      "price": 5.99,
+      "category": "Appetizers",
       "available": true,
-      "veg": false
+      "veg": true
     },
     {
       "id": 2,
