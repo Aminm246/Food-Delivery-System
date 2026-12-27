@@ -50,7 +50,8 @@
       "price": 11.99,
       "category": "Burgers",
       "available": true,
-      "veg": false
+      "veg": false,
+      "image":"/images/cheeseburger.jpeg"
     }
   ],
   "users": [
