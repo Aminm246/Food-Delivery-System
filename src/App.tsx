@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import Home from "./components/Home/Home";
+import Login from "./components/Login/Login";
 import NotFound from "./components/NotFound/NotFound";
 import Placeholder from "./components/Placeholder/Placeholder";
 import "./App.css";
@@ -18,7 +19,7 @@ function App() {
           <Route path="/restaurants" element={<Placeholder title="Restaurants" />} />
           <Route path="/restaurants/:id" element={<Placeholder title="Restaurant Menu" />} />
           <Route path="/dishes/:id" element={<Placeholder title="Dish Details" />} />
-          <Route path="/login" element={<Placeholder title="Login" />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/cart" element={<Placeholder title="Cart" />} />
           <Route path="/checkout" element={<Placeholder title="Checkout" />} />
           <Route path="*" element={<NotFound />} />
