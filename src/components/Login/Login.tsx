@@ -1,4 +1,5 @@
 import React, { FormEvent, useState } from "react";
+import "./Login.css";
 import { useAuth } from "../../context/AuthContext";
 
 function Login() {
