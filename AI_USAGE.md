@@ -19,3 +19,4 @@
 
 - Used Claude to generate the Login component, its state and its `/login` route, and to convert it to TypeScript.
 - Reviewed and tested: ran the app and tried the login page.
+- Also used Claude for AuthContext, protected routes, the login service and tests. Reviewed and ran the tests.

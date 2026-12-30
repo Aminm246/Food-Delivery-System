@@ -48,3 +48,7 @@ A React and TypeScript single-page application that allows users to browse resta
 
 ## Project Status
 Under development.
+
+## Login
+- Run `npm run server` in a second terminal to start the mock API on port 3001.
+- Log in with a sample user from `db.json`. Cart and Checkout require login.

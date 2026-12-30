@@ -1,18 +1,45 @@
 import React, { FormEvent, useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
+  const { user, login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (username === "" || password === "") {
-      setMessage("Please fill in both boxes.");
-    } else {
-      setMessage("Welcome, " + username + "!");
+      setError("Please fill in both boxes.");
+      return;
     }
+
+    setError("");
+    setLoading(true);
+
+    try {
+      await login(username, password);
+      setPassword("");
+    } catch (err) {
+      // fetch throws a TypeError when the server cannot be reached
+      if (err instanceof TypeError) {
+        setError("Cannot reach the server.");
+      } else if (err instanceof Error) {
+        setError(err.message);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (user) {
+    return (
+      <main className="login">
+        <h1>Welcome, {user.name}!</h1>
+      </main>
+    );
   }
 
   return (
@@ -41,7 +68,8 @@ function Login() {
         </div>
         <button type="submit">Log In</button>
       </form>
-      <p>{message}</p>
+      {loading && <p>Loading...</p>}
+      {error && <p role="alert">{error}</p>}
     </main>
   );
 }

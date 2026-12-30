@@ -2,12 +2,15 @@ import React from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import Home from "./components/Home/Home";
 import Login from "./components/Login/Login";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import { AuthProvider } from "./context/AuthContext";
 import NotFound from "./components/NotFound/NotFound";
 import Placeholder from "./components/Placeholder/Placeholder";
 import "./App.css";
 
 function App() {
   return (
+    <AuthProvider>
     <BrowserRouter>
       <div className="App">
         <nav>
@@ -20,12 +23,13 @@ function App() {
           <Route path="/restaurants/:id" element={<Placeholder title="Restaurant Menu" />} />
           <Route path="/dishes/:id" element={<Placeholder title="Dish Details" />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/cart" element={<Placeholder title="Cart" />} />
-          <Route path="/checkout" element={<Placeholder title="Checkout" />} />
+          <Route path="/cart" element={<ProtectedRoute><Placeholder title="Cart" /></ProtectedRoute>} />
+          <Route path="/checkout" element={<ProtectedRoute><Placeholder title="Checkout" /></ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </BrowserRouter>
+    </AuthProvider>
   );
 }
 
