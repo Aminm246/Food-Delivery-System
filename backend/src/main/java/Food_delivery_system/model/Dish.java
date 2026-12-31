@@ -15,13 +15,16 @@ public class Dish {
     private double price;
     private String image;
     private String category;
+    private boolean available;
     private boolean vegetarian;
 
-    private Long restaurantId;
+    @ManyToOne
+    @JoinColumn(name = "restaurant_id")
+    private Restaurant restaurant;
 
-    public Dish() {}
+    public Dish() {
+    }
 
-    // Getters and setters
     public Long getId() {
         return id;
     }
@@ -78,11 +81,19 @@ public class Dish {
         this.vegetarian = vegetarian;
     }
 
-    public Long getRestaurantId() {
-        return restaurantId;
+    public Restaurant getRestaurant() {
+        return restaurant;
     }
 
-    public void setRestaurantId(Long restaurantId) {
-        this.restaurantId = restaurantId;
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
+    }
+    
+    public boolean getAvailable() {
+        return available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 }

@@ -1,6 +1,8 @@
 package Food_delivery_system.model;
 
 import jakarta.persistence.*;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "restaurants")
@@ -13,6 +15,12 @@ public class Restaurant {
     private String cuisine;
     private double rating;
     private String image;
+    private String deliveryTime;
+    private String description;
+    
+    @OneToMany(mappedBy = "restaurant")
+    @JsonIgnore
+    private List<Dish> dishes;
 
     // Empty constructor
     public Restaurant() {}
@@ -57,4 +65,29 @@ public class Restaurant {
     public void setImage(String image) {
         this.image = image;
     }
+    
+    public List<Dish> getDishes() {
+        return dishes;
+    }
+
+    public void setDishes(List<Dish> dishes) {
+        this.dishes = dishes;
+    }
+    
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getDeliveryTime() {
+        return deliveryTime;
+    }
+
+    public void setDeliveryTime(String deliveryTime) {
+        this.deliveryTime = deliveryTime;
+    }
+    
 }

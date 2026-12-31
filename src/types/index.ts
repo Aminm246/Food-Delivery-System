@@ -12,7 +12,7 @@ export interface Restaurant {
 
 export interface Dish {
   id: number;
-  restaurantId: number;
+  restaurant: Restaurant;
   name: string;
   description: string;
   price: number;
